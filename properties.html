@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Properties — Khayal Dubai Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="shared.css">
+<style>
+.search-hero {
+  margin-top: 76px;
+  background: var(--midnight);
+  padding: 64px 56px;
+  position: relative; overflow: hidden;
+}
+.search-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("https://images.pexels.com/photos/2467285/pexels-photo-2467285.jpeg?auto=compress&cs=tinysrgb&w=1600&h=900&fit=crop") center/cover no-repeat;
+  opacity: 0.1;
+}
+.search-hero-content { position: relative; max-width: 840px; }
+.search-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #fff;
+  margin-bottom: 8px;
+}
+.search-hero p { color: rgba(255,255,255,0.5); margin-bottom: 28px; font-size: 0.95rem; }
+.search-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 200px; padding: 14px 20px;
+  border-radius: 12px; font-size: 0.875rem;
+  font-family: 'Outfit', sans-serif; outline: none;
+  background: rgba(255,255,255,0.08); color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: rgba(212,168,67,0.5); }
+.search-input::placeholder { color: rgba(255,255,255,0.38); }
+.search-select {
+  padding: 14px 20px; border-radius: 12px;
+  font-size: 0.875rem; font-family: 'Outfit', sans-serif; outline: none;
+  background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+}
+.search-select option { background: var(--midnight); color: #fff; }
+.search-btn {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--dark); border: none; border-radius: 12px;
+  font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; font-family: 'Outfit', sans-serif;
+  transition: opacity 0.2s;
+}
+.search-btn:hover { opacity: 0.9; }
+
+/* Filter bar */
+.filters-bar {
+  background: #fff; border-bottom: 1px solid var(--mist);
+  position: sticky; top: 76px; z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+}
+.filters-inner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 56px; overflow-x: auto; scrollbar-width: none;
+}
+.filters-inner::-webkit-scrollbar { display: none; }
+.filter-btn {
+  padding: 8px 18px; border-radius: 100px; font-size: 0.82rem; font-weight: 500;
+  border: 1.5px solid var(--mist); background: #fff; cursor: pointer;
+  white-space: nowrap; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+  color: var(--steel);
+}
+.filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+.filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.filter-btn.gold-active { background: linear-gradient(135deg,var(--gold),var(--gold-light)); color: var(--dark); border-color: var(--gold); }
+.filter-sep { width: 1px; height: 26px; background: var(--mist); flex-shrink: 0; }
+
+/* Layout */
+.listings-page { padding: 56px 0 96px; }
+.listings-page-inner { display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: start; }
+
+/* Sidebar */
+.sidebar {
+  background: #fff; border-radius: 20px; padding: 26px;
+  border: 1px solid var(--mist); position: sticky; top: 148px;
+}
+.sidebar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 600; margin-bottom: 22px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--mist);
+}
+.sidebar-group { margin-bottom: 24px; }
+.sidebar-group > label {
+  display: block; font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--text-muted); margin-bottom: 12px;
+}
+.sidebar-options { display: flex; flex-direction: column; gap: 8px; }
+.sidebar-option {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; padding: 5px 0;
+}
+.sidebar-option input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--navy); cursor: pointer; }
+.sidebar-option span { font-size: 0.85rem; color: var(--steel); }
+.sidebar-option:hover span { color: var(--navy); }
+.price-range { display: flex; gap: 8px; }
+.price-input {
+  flex: 1; padding: 10px 12px; border: 1.5px solid var(--mist);
+  border-radius: 10px; font-size: 0.8rem; font-family: 'Outfit', sans-serif;
+  outline: none; color: var(--dark);
+}
+.price-input:focus { border-color: var(--navy); }
+.range-slider { width: 100%; margin: 10px 0 4px; accent-color: var(--gold); }
+.range-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); }
+.apply-btn {
+  width: 100%; padding: 12px; background: var(--navy); color: #fff;
+  border: none; border-radius: 12px; font-size: 0.875rem; font-weight: 500;
+  cursor: pointer; font-family: 'Outfit', sans-serif; margin-top: 18px;
+  transition: background 0.2s;
+}
+.apply-btn:hover { background: var(--navy-mid); }
+.reset-btn {
+  width: 100%; padding: 10px; background: transparent; color: var(--text-muted);
+  border: 1.5px solid var(--mist); border-radius: 12px; font-size: 0.8rem;
+  cursor: pointer; font-family: 'Outfit', sans-serif; margin-top: 8px;
+  transition: all 0.2s;
+}
+.reset-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+/* Grid */
+.grid-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.grid-count { font-size: 0.85rem; color: var(--text-muted); }
+.grid-count strong { color: var(--dark); font-weight: 600; }
+.sort-select {
+  padding: 9px 16px; border: 1.5px solid var(--mist); border-radius: 10px;
+  font-size: 0.82rem; font-family: 'Outfit', sans-serif; outline: none;
+  color: var(--steel); background: #fff; cursor: pointer;
+}
+.prop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+/* Pagination */
+.pagination { display: flex; justify-content: center; gap: 7px; margin-top: 48px; flex-wrap: wrap; }
+.page-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1.5px solid var(--mist); background: #fff;
+  cursor: pointer; font-size: 0.85rem; font-weight: 500;
+  color: var(--steel); transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif;
+}
+.page-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.page-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.page-btn.wide { width: auto; padding: 0 16px; }
+
+/* Featured banner */
+.featured-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: 20px; padding: 32px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  grid-column: span 2; overflow: hidden; position: relative;
+}
+.featured-banner::before {
+  content: '';
+  position: absolute; right: -50px; top: -50px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: rgba(212,168,67,0.08);
+}
+.fb-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem; font-weight: 600; color: #fff; margin-bottom: 6px;
+}
+.fb-text p { font-size: 0.85rem; color: rgba(255,255,255,0.55); max-width: 320px; }
+.fb-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700; color: var(--gold); text-align: right;
+}
+.fb-price small { display: block; font-family: 'Outfit', sans-serif; font-size: 0.73rem; color: rgba(255,255,255,0.45); font-weight: 400; }
+
+/* No results */
+.no-results {
+  text-align: center; padding: 80px 20px; grid-column: span 2;
+  color: var(--text-muted);
+}
+.no-results h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 10px; }
+
+@media(max-width:960px){
+  .listings-page-inner { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .prop-grid { grid-template-columns: 1fr; }
+  .featured-banner { flex-direction: column; gap: 20px; }
+  .filters-inner { padding: 14px 24px; }
+  .search-hero { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav" id="siteNav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🏙</div>Khayal</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="properties.html" class="active">Properties</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="properties.html" class="btn-nav-ghost">Browse Listings</a>
+    <a href="contact.html" class="btn-nav-cta">Schedule Tour</a>
+  </div>
+  <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-overlay" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="index.html">Home</a>
+  <a href="properties.html" class="active">Properties</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- SEARCH HERO -->
+<div class="search-hero">
+  <div class="search-hero-content">
+    <h1>Find Your Property in Dubai</h1>
+    <p>400+ verified listings across Downtown, Palm Jumeirah, Marina & more</p>
+    <div class="search-form">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search by name, area, or keyword...">
+      <select class="search-select" id="areaSelect">
+        <option value="">All Areas</option>
+        <option value="Downtown Dubai">Downtown Dubai</option>
+        <option value="Palm Jumeirah">Palm Jumeirah</option>
+        <option value="Dubai Marina">Dubai Marina</option>
+        <option value="DIFC">DIFC</option>
+        <option value="Business Bay">Business Bay</option>
+        <option value="JBR">JBR</option>
+        <option value="Jumeirah">Jumeirah</option>
+      </select>
+      <select class="search-select" id="typeSelect">
+        <option value="">All Types</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Villa">Villa</option>
+        <option value="Penthouse">Penthouse</option>
+        <option value="Townhouse">Townhouse</option>
+      </select>
+      <button class="search-btn" onclick="applySearch()">🔍 Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filters-bar">
+  <div class="filters-inner">
+    <button class="filter-btn active" data-filter="all" onclick="setTypeFilter('all', this)">All Properties</button>
+    <button class="filter-btn" data-filter="Apartment" onclick="setTypeFilter('Apartment', this)">Apartments</button>
+    <button class="filter-btn" data-filter="Villa" onclick="setTypeFilter('Villa', this)">Villas</button>
+    <button class="filter-btn" data-filter="Penthouse" onclick="setTypeFilter('Penthouse', this)">Penthouses</button>
+    <button class="filter-btn" data-filter="Townhouse" onclick="setTypeFilter('Townhouse', this)">Townhouses</button>
+    <div class="filter-sep"></div>
+    <button class="filter-btn" data-filter="Featured" onclick="setBadgeFilter('Featured', this)">⭐ Featured</button>
+    <button class="filter-btn" data-filter="New" onclick="setBadgeFilter('New', this)">✨ New Listing</button>
+    <button class="filter-btn" data-filter="Exclusive" onclick="setBadgeFilter('Exclusive', this)">💎 Exclusive</button>
+  </div>
+</div>
+
+<!-- LISTINGS -->
+<section class="listings-page">
+  <div class="container">
+    <div class="listings-page-inner">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h3>Refine Search</h3>
+
+        <div class="sidebar-group">
+          <label>Property Type</label>
+          <div class="sidebar-options">
+            <label class="sidebar-option"><input type="checkbox" name="type" value="Apartment" onchange="applyFilters()"><span>Apartment</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="type" value="Villa" onchange="applyFilters()"><span>Villa</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="type" value="Penthouse" onchange="applyFilters()"><span>Penthouse</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="type" value="Townhouse" onchange="applyFilters()"><span>Townhouse</span></label>
+          </div>
+        </div>
+
+        <div class="sidebar-group">
+          <label>Area</label>
+          <div class="sidebar-options">
+            <label class="sidebar-option"><input type="checkbox" name="area" value="Downtown Dubai" onchange="applyFilters()"><span>Downtown Dubai</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="area" value="Palm Jumeirah" onchange="applyFilters()"><span>Palm Jumeirah</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="area" value="Dubai Marina" onchange="applyFilters()"><span>Dubai Marina</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="area" value="DIFC" onchange="applyFilters()"><span>DIFC</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="area" value="Business Bay" onchange="applyFilters()"><span>Business Bay</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="area" value="JBR" onchange="applyFilters()"><span>JBR</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="area" value="Jumeirah" onchange="applyFilters()"><span>Jumeirah</span></label>
+          </div>
+        </div>
+
+        <div class="sidebar-group">
+          <label>Bedrooms</label>
+          <div class="sidebar-options">
+            <label class="sidebar-option"><input type="checkbox" name="beds" value="1" onchange="applyFilters()"><span>1 Bedroom</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="beds" value="2" onchange="applyFilters()"><span>2 Bedrooms</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="beds" value="3" onchange="applyFilters()"><span>3 Bedrooms</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="beds" value="4" onchange="applyFilters()"><span>4 Bedrooms</span></label>
+            <label class="sidebar-option"><input type="checkbox" name="beds" value="5" onchange="applyFilters()"><span>5+ Bedrooms</span></label>
+          </div>
+        </div>
+
+        <div class="sidebar-group">
+          <label>Price Range (AED)</label>
+          <input type="range" class="range-slider" id="priceSlider" min="0" max="50000000" step="500000" value="50000000" oninput="updatePriceLabel(this.value); applyFilters()">
+          <div class="range-labels"><span>AED 0</span><span id="priceLabel">AED 50M+</span></div>
+        </div>
+
+        <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
+        <button class="reset-btn" onclick="resetFilters()">Reset All</button>
+      </aside>
+
+      <!-- MAIN GRID -->
+      <div>
+        <div class="grid-header">
+          <div class="grid-count"><strong id="resultCount">30</strong> properties found</div>
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+            <option value="beds-desc">Most Bedrooms</option>
+          </select>
+        </div>
+
+        <div class="prop-grid" id="propGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🏙</div>Khayal</a>
+        <p>Dubai's premier real estate partner — connecting discerning buyers with extraordinary properties.</p>
+        <div class="footer-socials">
+          <a href="#" class="fsoc">𝕏</a><a href="#" class="fsoc">in</a>
+          <a href="#" class="fsoc">ig</a><a href="#" class="fsoc">yt</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Properties</h4><ul>
+        <li><a href="properties.html">All Listings</a></li>
+        <li><a href="properties.html?type=apartment">Apartments</a></li>
+        <li><a href="properties.html?type=villa">Villas</a></li>
+        <li><a href="properties.html?type=penthouse">Penthouses</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul>
+        <li><a href="#">Market Reports</a></li>
+        <li><a href="#">Buyer's Guide</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Khayal Real Estate LLC. All rights reserved. RERA Licensed.</span>
+      <span>Crafted for <a href="#">discerning buyers</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── ALL 30 PROPERTIES ──
+const ALL_PROPERTIES = [
+  { id:1, name:"Burj Vista Penthouse", area:"Downtown Dubai", type:"Penthouse", beds:4, baths:5, sqft:"4,200", price:12500000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.squarespace-cdn.com/content/v1/5f17f484b01b541cfd1cab42/1650114528942-5T7FFQ4O5069EIGZOI0G/2.jpg", tags:["4 Bed","5 Bath","Burj View","4,200 sqft"], added:1 },
+  { id:2, name:"Palm Frond Villa", area:"Palm Jumeirah", type:"Villa", beds:5, baths:6, sqft:"7,800", price:28000000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://cdn.prod.website-files.com/678ac172f64486e52c4fb1fe/678ac172f64486e52c4fbc04_GV03_S03_BEACH_VIEW_FINAL.webp", tags:["5 Bed","6 Bath","Private Beach","7,800 sqft"], added:2 },
+  { id:3, name:"Marina Sky Residence", area:"Dubai Marina", type:"Apartment", beds:2, baths:3, sqft:"1,850", price:4200000, badge:"New", badgeClass:"badge-sky", img:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/510525005.jpg?k=61951317a069be611c3ebf860f0c55b15286be96122071aaef2bde6870235616&o=", tags:["2 Bed","3 Bath","Marina View","1,850 sqft"], added:3 },
+  { id:4, name:"DIFC Executive Tower", area:"DIFC", type:"Apartment", beds:3, baths:3, sqft:"2,400", price:7800000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","3 Bath","City View","2,400 sqft"], added:4 },
+  { id:5, name:"Jumeirah Bay Mansion", area:"Jumeirah", type:"Villa", beds:6, baths:7, sqft:"11,500", price:45000000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["6 Bed","7 Bath","Beachfront","11,500 sqft"], added:5 },
+  { id:6, name:"JBR Beachfront Studio", area:"JBR", type:"Apartment", beds:1, baths:1, sqft:"650", price:1800000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/2102587/pexels-photo-2102587.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["1 Bed","1 Bath","Sea View","650 sqft"], added:6 },
+  { id:7, name:"Business Bay Duplex", area:"Business Bay", type:"Apartment", beds:3, baths:4, sqft:"3,100", price:9500000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","4 Bath","Canal View","3,100 sqft"], added:7 },
+  { id:8, name:"The Address Sky View", area:"Downtown Dubai", type:"Penthouse", beds:5, baths:6, sqft:"6,300", price:32000000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/2467285/pexels-photo-2467285.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["5 Bed","6 Bath","Fountain View","6,300 sqft"], added:8 },
+  { id:9, name:"Creek Harbour Loft", area:"Downtown Dubai", type:"Apartment", beds:2, baths:2, sqft:"1,400", price:3600000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["2 Bed","2 Bath","Creek View","1,400 sqft"], added:9 },
+  { id:10, name:"Palm Signature Villa", area:"Palm Jumeirah", type:"Villa", beds:4, baths:5, sqft:"6,200", price:22000000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/1428348/pexels-photo-1428348.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["4 Bed","5 Bath","Pool","6,200 sqft"], added:10 },
+  { id:11, name:"Marina Quays Apartment", area:"Dubai Marina", type:"Apartment", beds:1, baths:2, sqft:"900", price:2100000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/462235/pexels-photo-462235.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["1 Bed","2 Bath","Yacht View","900 sqft"], added:11 },
+  { id:12, name:"DIFC Boulevard Flat", area:"DIFC", type:"Apartment", beds:2, baths:2, sqft:"1,200", price:4900000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["2 Bed","2 Bath","DIFC View","1,200 sqft"], added:12 },
+  { id:13, name:"Al Barari Garden Villa", area:"Jumeirah", type:"Villa", beds:5, baths:6, sqft:"9,000", price:18500000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/2119713/pexels-photo-2119713.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["5 Bed","6 Bath","Garden","9,000 sqft"], added:13 },
+  { id:14, name:"JBR Walk Residence", area:"JBR", type:"Apartment", beds:3, baths:3, sqft:"2,000", price:6200000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/1488267/pexels-photo-1488267.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","3 Bath","Sea View","2,000 sqft"], added:14 },
+  { id:15, name:"Business Bay Canal Home", area:"Business Bay", type:"Townhouse", beds:3, baths:4, sqft:"2,800", price:8100000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/209296/pexels-photo-209296.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","4 Bath","Canal Front","2,800 sqft"], added:15 },
+  { id:16, name:"The Palm Atlantis Suite", area:"Palm Jumeirah", type:"Penthouse", beds:3, baths:4, sqft:"3,500", price:19800000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","4 Bath","Sea Panorama","3,500 sqft"], added:16 },
+  { id:17, name:"Downtown Studio Lux", area:"Downtown Dubai", type:"Apartment", beds:1, baths:1, sqft:"680", price:2300000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["1 Bed","1 Bath","Burj View","680 sqft"], added:17 },
+  { id:18, name:"Marina Towers Penthouse", area:"Dubai Marina", type:"Penthouse", beds:4, baths:5, sqft:"4,800", price:15200000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/2251247/pexels-photo-2251247.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["4 Bed","5 Bath","360° View","4,800 sqft"], added:18 },
+  { id:19, name:"Emaar Beachfront Flat", area:"JBR", type:"Apartment", beds:2, baths:2, sqft:"1,300", price:5400000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/2089698/pexels-photo-2089698.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["2 Bed","2 Bath","Beach Access","1,300 sqft"], added:19 },
+  { id:20, name:"DIFC Gate Residences", area:"DIFC", type:"Apartment", beds:3, baths:3, sqft:"2,100", price:8800000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","3 Bath","Premium Finish","2,100 sqft"], added:20 },
+  { id:21, name:"Jumeirah Corniche Villa", area:"Jumeirah", type:"Villa", beds:4, baths:5, sqft:"5,600", price:16000000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["4 Bed","5 Bath","Pool + Garden","5,600 sqft"], added:21 },
+  { id:22, name:"Bay Square Townhouse", area:"Business Bay", type:"Townhouse", beds:4, baths:4, sqft:"3,200", price:10500000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/2046793/pexels-photo-2046793.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["4 Bed","4 Bath","Rooftop Terrace","3,200 sqft"], added:22 },
+  { id:23, name:"Palm Crescent Villa", area:"Palm Jumeirah", type:"Villa", beds:6, baths:8, sqft:"12,400", price:52000000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/1082326/pexels-photo-1082326.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["6 Bed","8 Bath","Private Dock","12,400 sqft"], added:23 },
+  { id:24, name:"Downtown Residences 5BR", area:"Downtown Dubai", type:"Apartment", beds:5, baths:5, sqft:"5,100", price:24000000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/2459502/pexels-photo-2459502.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["5 Bed","5 Bath","Opera View","5,100 sqft"], added:24 },
+  { id:25, name:"Marina Walk Studio", area:"Dubai Marina", type:"Apartment", beds:1, baths:1, sqft:"560", price:1500000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["1 Bed","1 Bath","Marina View","560 sqft"], added:25 },
+  { id:26, name:"DIFC Penthouse Duplex", area:"DIFC", type:"Penthouse", beds:4, baths:5, sqft:"5,200", price:27000000, badge:"Exclusive", badgeClass:"badge-navy", img:"https://images.pexels.com/photos/1134176/pexels-photo-1134176.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["4 Bed","5 Bath","Sky Terrace","5,200 sqft"], added:26 },
+  { id:27, name:"JBR The Walk Corner Unit", area:"JBR", type:"Apartment", beds:2, baths:2, sqft:"1,100", price:3900000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/3935311/pexels-photo-3935311.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["2 Bed","2 Bath","Corner Unit","1,100 sqft"], added:27 },
+  { id:28, name:"Business Bay Office Loft", area:"Business Bay", type:"Apartment", beds:2, baths:2, sqft:"1,700", price:6500000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["2 Bed","2 Bath","City Views","1,700 sqft"], added:28 },
+  { id:29, name:"Jumeirah Beachhouse", area:"Jumeirah", type:"Villa", beds:3, baths:3, sqft:"3,400", price:11200000, badge:"New", badgeClass:"badge-sky", img:"https://images.pexels.com/photos/1643384/pexels-photo-1643384.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","3 Bath","Beach Direct","3,400 sqft"], added:29 },
+  { id:30, name:"Palm Jumeirah Townhouse", area:"Palm Jumeirah", type:"Townhouse", beds:3, baths:4, sqft:"2,900", price:13500000, badge:"Featured", badgeClass:"badge-gold", img:"https://images.pexels.com/photos/1115804/pexels-photo-2046793.jpeg?auto=compress&cs=tinysrgb&w=700&h=525&fit=crop", tags:["3 Bed","4 Bath","Palm Views","2,900 sqft"], added:30 },
+];
+
+const PER_PAGE = 3;
+let currentPage = 1;
+let activeTypeFilter = 'all';
+let activeBadgeFilter = null;
+let filteredProps = [...ALL_PROPERTIES];
+
+function setTypeFilter(type, btn) {
+  activeTypeFilter = type;
+  activeBadgeFilter = null;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','gold-active'));
+  btn.classList.add('active');
+  currentPage = 1;
+  runFilters();
+}
+
+function setBadgeFilter(badge, btn) {
+  if (activeBadgeFilter === badge) {
+    activeBadgeFilter = null;
+    btn.classList.remove('active');
+  } else {
+    activeBadgeFilter = badge;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','gold-active'));
+    btn.classList.add('gold-active');
+  }
+  currentPage = 1;
+  runFilters();
+}
+
+function applySearch() {
+  currentPage = 1;
+  runFilters();
+}
+
+function updatePriceLabel(val) {
+  const n = parseInt(val);
+  document.getElementById('priceLabel').textContent = n >= 50000000 ? 'AED 50M+' : 'AED ' + (n/1000000).toFixed(1) + 'M';
+}
+
+function applyFilters() {
+  currentPage = 1;
+  runFilters();
+}
+
+function resetFilters() {
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  document.getElementById('priceSlider').value = 50000000;
+  document.getElementById('priceLabel').textContent = 'AED 50M+';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('areaSelect').value = '';
+  document.getElementById('typeSelect').value = '';
+  document.getElementById('sortSelect').value = 'default';
+  activeTypeFilter = 'all';
+  activeBadgeFilter = null;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active','gold-active'));
+  document.querySelector('[data-filter="all"]').classList.add('active');
+  currentPage = 1;
+  runFilters();
+}
+
+function runFilters() {
+  let props = [...ALL_PROPERTIES];
+
+  // Quick search
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (q) props = props.filter(p => p.name.toLowerCase().includes(q) || p.area.toLowerCase().includes(q) || p.type.toLowerCase().includes(q));
+
+  // Area dropdown
+  const area = document.getElementById('areaSelect').value;
+  if (area) props = props.filter(p => p.area === area);
+
+  // Type dropdown
+  const type = document.getElementById('typeSelect').value;
+  if (type) props = props.filter(p => p.type === type);
+
+  // Top filter bar - type
+  if (activeTypeFilter !== 'all') props = props.filter(p => p.type === activeTypeFilter);
+
+  // Top filter bar - badge
+  if (activeBadgeFilter) props = props.filter(p => p.badge === activeBadgeFilter);
+
+  // Sidebar checkboxes - type
+  const checkedTypes = [...document.querySelectorAll('input[name="type"]:checked')].map(c => c.value);
+  if (checkedTypes.length) props = props.filter(p => checkedTypes.includes(p.type));
+
+  // Sidebar checkboxes - area
+  const checkedAreas = [...document.querySelectorAll('input[name="area"]:checked')].map(c => c.value);
+  if (checkedAreas.length) props = props.filter(p => checkedAreas.includes(p.area));
+
+  // Sidebar checkboxes - beds
+  const checkedBeds = [...document.querySelectorAll('input[name="beds"]:checked')].map(c => parseInt(c.value));
+  if (checkedBeds.length) props = props.filter(p => {
+    if (checkedBeds.includes(5)) return p.beds >= 5 || checkedBeds.includes(p.beds);
+    return checkedBeds.includes(p.beds);
+  });
+
+  // Price slider
+  const maxPrice = parseInt(document.getElementById('priceSlider').value);
+  if (maxPrice < 50000000) props = props.filter(p => p.price <= maxPrice);
+
+  // Sorting
+  const sort = document.getElementById('sortSelect').value;
+  if (sort === 'price-asc') props.sort((a,b) => a.price - b.price);
+  else if (sort === 'price-desc') props.sort((a,b) => b.price - a.price);
+  else if (sort === 'newest') props.sort((a,b) => b.added - a.added);
+  else if (sort === 'beds-desc') props.sort((a,b) => b.beds - a.beds);
+
+  filteredProps = props;
+  document.getElementById('resultCount').textContent = props.length;
+  renderPage();
+}
+
+function renderPage() {
+  const grid = document.getElementById('propGrid');
+  const start = (currentPage - 1) * PER_PAGE;
+  const page = filteredProps.slice(start, start + PER_PAGE);
+
+  if (filteredProps.length === 0) {
+    grid.innerHTML = '<div class="no-results"><h3>No properties found</h3><p>Try adjusting your filters or search terms.</p></div>';
+    document.getElementById('pagination').innerHTML = '';
+    return;
+  }
+
+  grid.innerHTML = page.map((p, i) => `
+    <div class="prop-card" style="animation: fadeInUp 0.4s ${i*0.07}s both">
+      <div class="prop-card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="prop-badge ${p.badgeClass}">${p.badge}</div>
+        <button class="prop-fav" onclick="toggleFav(this)">♡</button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc">📍 ${p.area}</div>
+        <div class="prop-tags">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div>
+        <div class="prop-footer">
+          <div><div class="prop-price">${formatPrice(p.price)}</div><div class="prop-price-unit">/ property</div></div>
+          <button class="prop-view-btn" onclick="showPropertyDetail(${p.id})">View →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  renderPagination();
+  window.scrollTo({ top: document.querySelector('.listings-page').offsetTop - 160, behavior: 'smooth' });
+}
+
+function formatPrice(n) {
+  if (n >= 1000000) return 'AED ' + (n/1000000).toFixed(1).replace('.0','') + 'M';
+  return 'AED ' + n.toLocaleString();
+}
+
+function renderPagination() {
+  const total = Math.ceil(filteredProps.length / PER_PAGE);
+  if (total <= 1) { document.getElementById('pagination').innerHTML = ''; return; }
+
+  let html = '';
+  if (currentPage > 1) html += `<button class="page-btn wide" onclick="goPage(${currentPage-1})">← Prev</button>`;
+
+  // Always show up to 12 pages
+  for (let i = 1; i <= total; i++) {
+    if (total > 7 && i > 3 && i < total - 1 && Math.abs(i - currentPage) > 1) {
+      if (i === 4 && currentPage > 5) { html += `<button class="page-btn" disabled>…</button>`; continue; }
+      if (i === total - 2 && currentPage < total - 4) { html += `<button class="page-btn" disabled>…</button>`; continue; }
+      if (i !== 1 && i !== total && Math.abs(i - currentPage) > 2) continue;
+    }
+    html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+
+  if (currentPage < total) html += `<button class="page-btn wide" onclick="goPage(${currentPage+1})">Next →</button>`;
+  document.getElementById('pagination').innerHTML = html;
+}
+
+function goPage(n) {
+  currentPage = n;
+  renderPage();
+}
+
+function toggleFav(btn) {
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+}
+
+function showPropertyDetail(id) {
+  const p = ALL_PROPERTIES.find(x => x.id === id);
+  alert(`📍 ${p.name}\nArea: ${p.area}\nType: ${p.type} | ${p.beds} Bed | ${p.baths} Bath\nSize: ${p.sqft} sqft\nPrice: ${formatPrice(p.price)}\n\nContact us to schedule a viewing!`);
+}
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('siteNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Animate cards
+const style = document.createElement('style');
+style.textContent = '@keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }';
+document.head.appendChild(style);
+
+// Init
+runFilters();
+
+// Handle URL params
+const params = new URLSearchParams(location.search);
+if (params.get('type')) {
+  const typeMap = { apartment:'Apartment', villa:'Villa', penthouse:'Penthouse', townhouse:'Townhouse' };
+  const t = typeMap[params.get('type')];
+  if (t) {
+    const btn = document.querySelector(`[data-filter="${t}"]`);
+    if (btn) setTypeFilter(t, btn);
+  }
+}
+</script>
+<script src="images.js"></script>
+</body>
+</html>
